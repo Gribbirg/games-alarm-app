@@ -1,0 +1,36 @@
+name: Bug report
+description: Describe unexpected behavior and how to reproduce it.
+body:
+  - type: markdown
+    attributes:
+      value: Remove personal data and secrets from examples and logs.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with a clean checkout if possible. Include the smallest failing input.
+      placeholder: |
+        1. Start with ...
+        2. Run ...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened?
+      description: Include the relevant output or a screenshot.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: List the version or commit, operating system and relevant tool versions.
+    validations:
+      required: true

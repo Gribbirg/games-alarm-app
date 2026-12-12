@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.jar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.pdf binary
+
+.githooks/* text eol=lf
+.github/**/*.yml text eol=lf

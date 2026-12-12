@@ -1,0 +1,51 @@
+name: Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  naming:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch and PR title
+        env:
+          BRANCH: ${{ github.head_ref }}
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          type='(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)'
+          slug='[a-z0-9]+(-[a-z0-9]+)*'
+          branch_pattern="^$type/$slug$"
+          title_pattern="^$type(\\($slug\\))?!?: [^[:space:]].*$"
+          if ! [[ "$BRANCH" =~ $branch_pattern ]]; then
+            echo "::error::Use a branch like feat/initial-templates"
+            exit 1
+          fi
+          if ! [[ "$TITLE" =~ $title_pattern ]]; then
+            echo "::error::Use a title like feat(cli): add an option"
+            exit 1
+          fi
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check contributor documentation
+        run: |
+          set -eu
+          for file in README.md README.ru.md AGENTS.md CONTRIBUTING.md CHANGELOG.md \
+            docs/architecture.md docs/decisions/README.md \
+            agents/rules/{git-workflow,naming,code-quality,testing,documentation,releases}.md
+          do
+            test -s "$file" || { echo "::error file=$file::Missing or empty file"; exit 1; }
+          done
+          test -x .githooks/pre-push
+          grep -Fq '(README.ru.md)' README.md
+          grep -Fq '(README.md)' README.ru.md

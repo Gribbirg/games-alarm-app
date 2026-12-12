@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a change and explain who would benefit.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the current obstacle with a concrete example.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should change?
+      description: Give an example of a successful result that a reviewer can check.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried?
+      description: Include workarounds and their limitations.

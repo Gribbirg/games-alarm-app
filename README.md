@@ -3,61 +3,42 @@
 [![en](https://img.shields.io/badge/lang-en-blue.svg)](README.md)
 [![ru](https://img.shields.io/badge/lang-ru-red.svg)](README.ru.md)
 
-- Android application;
-- Graduation project of the track "Mobile Development" of the educational program "IT Academy
-  Samsung".
+Pick a challenge for each Android alarm. If you enable several games, the app chooses one at random when the alarm rings. Finish it to see your score and time. This project began as a graduation project for the Mobile Development track at Samsung IT Academy.
 
-### Features
+## Features
 
-1. To turn off the alarm, you must complete the game;
-2. Games *(currently one)* have difficulty levels;
-3. Completion of the game is assessed by points;
-4. It is possible to view your results, as well as share them;
-5. Convenient interface for setting various alarms for days of the week;
-6. Ability to copy alarms;
-7. Saving alarms on the cloud *(by button)*;
-8. Application colors are adjusted to the system ones *(Dynamic Colors)*.
+- Set one-time or weekly alarms, choose weekdays and copy existing alarms.
+- Choose from 31 [mini-games](feature/games/) on `master`, including arithmetic, mazes and memory puzzles. Set each game to one of three difficulty levels or disable it.
+- Try games before saving an alarm. Practice scores stay out of your records.
+- Review your personal results and compare scores on the shared leaderboard. Sign in with Google to share a result or manually back up alarms in Settings. **Restoring a backup replaces the alarms on the device.**
+- Use system colors on devices that support Material 3 dynamic colors. Some interface text is in Russian.
 
-### Future plans
+## Install and try it
 
-1. Increase in the number of games;
-2. System of friends and teams;
-3. Authorization via email;
-4. Customizable welcome window after the alarm *(display weather, news)*;
-5. Criteria for taking into account the result *(protection from “farm” points)*.
+Download an APK from [Releases](https://github.com/Gribbirg/games-alarm-app/releases). The latest release may include fewer games than `master`. The app on this branch runs on Android 8.0 (API 26) or later.
 
-### Installation
+To check the full flow, allow notifications and exact alarms when prompted. Set an alarm a few minutes ahead with only the maze enabled. Complete the maze when the alarm rings, then check your score and time in personal records.
 
-Apk file is available via <a href="https://github.com/Gribbirg/games-alarm-app/releases">latest
-release</a>.
+## Build and check
 
-Build project from command line:
+Use JDK 17 and Android SDK Platform 37. Run the wrapper from the repository root. On Windows, replace `./gradlew` with `.\gradlew.bat`.
 
-```
+```sh
+./gradlew :app:assembleDebug
+./gradlew test
 ./gradlew build
 ```
 
-Also you can build the apk using docker container. First launch docker and build image:
+The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. With a device or emulator connected, use `./gradlew :app:installDebug` to install the alarm app or `./gradlew :feature:games:demo:installDebug` to install the standalone game picker. Open the demo to try a game without scheduling an alarm.
 
-```
+### Docker
+
+Start Docker, then run these commands from the repository root to copy the debug APK into the current directory.
+
+```sh
 docker build . -t games-alarm-app
-```
-
-Then run a container:
-
-```
 docker run -d --name games-alarm-app games-alarm-app sleep infinity
-```
-
-Copy apk:
-
-```
-docker cp games-alarm-app:/opt/project/app/build/outputs/apk/debug/app-debug.apk /games-alarm-app-debug.apk
-```
-
-Stop and delete container:
-
-```
+docker cp games-alarm-app:/opt/project/app/build/outputs/apk/debug/app-debug.apk ./games-alarm-app-debug.apk
 docker stop games-alarm-app
 docker rm games-alarm-app
 ```
@@ -72,27 +53,13 @@ docker rm games-alarm-app
 <img src="https://github.com/Gribbirg/games-alarm-app/assets/115590353/6c58916c-bc64-4953-9741-a9c1e148e658" width="240px" alt="Screenshot" />
 <img src="https://github.com/Gribbirg/games-alarm-app/assets/115590353/0255233c-5466-4746-bd79-5030e05a34d2" width="240px" alt="Screenshot" />
 
-## Video
+[Watch the demo video](https://github.com/Gribbirg/games-alarm-app/assets/115590353/b7cd536a-2099-4cb9-a9fc-2116b01fdb30)
 
-[Click here](https://github.com/Gribbirg/games-alarm-app/assets/115590353/b7cd536a-2099-4cb9-a9fc-2116b01fdb30)
+## Technology
 
-## Stack
+Kotlin, MVVM, LiveData, coroutines, ViewBinding, Material 3 and AndroidX Navigation power the UI. Room stores alarms and scores. Android AlarmManager schedules alarms. Google sign-in, Firebase Authentication and Firebase Realtime Database support accounts and cloud features.
 
-1. Kotlin;
-2. Firebase;
-3. Room;
-4. MVVM;
-5. Kotlin coroutines;
-6. Material design 3;
-7. Navigation;
-8. Google auth;
-9. Alarm Manager;
-10. Retrofit.
-
-## Dependencies
-
-Dependency versions are managed with the Gradle version catalog: see
-[`gradle/libs.versions.toml`](gradle/libs.versions.toml). Key libraries:
+The [Gradle version catalog](gradle/libs.versions.toml) defines dependency versions. Key entries include the following.
 
 ```toml
 appcompat = "1.7.1"
@@ -107,6 +74,16 @@ navigation = "2.9.8"
 playServicesAuth = "21.3.0"
 room = "2.8.4"
 ```
+
+## Roadmap
+
+Plans include more games, friends and teams, email sign-in, a customizable morning screen with weather and news, and scoring rules to discourage repeated point farming.
+
+## Contributing
+
+Read [AGENTS.md](AGENTS.md) and [Contributing](CONTRIBUTING.md). Start a topic branch from `master`, add a [Russian changelog fragment](changelogs/README.md) and open a pull request against `master` for manual merge. The release workflow updates the [changelog](CHANGELOG.md).
+
+See the [architecture](docs/architecture.md) and [decision log](docs/decisions/README.md).
 
 ## Contributors
 
